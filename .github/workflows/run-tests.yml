@@ -253,6 +253,12 @@ jobs:
           cmake --install . || sudo cmake --install .
         working-directory: 3mfmerge
 
+      # Windows GHA images lack unzip, see https://github.com/actions/runner-images/issues/15504
+      - name: Install unzip
+        if: runner.os == 'Windows'
+        run: |
+          choco install unzip -y --no-progress
+
       - name: Run tests
         run: |
           ./run.sh ${{ matrix.test-params }}
